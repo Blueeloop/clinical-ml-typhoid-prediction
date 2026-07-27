@@ -14,7 +14,7 @@ typhoid_data <- read.csv(
   "data/Typhoid_dataset.csv",
   stringsAsFactors = FALSE
 )
-
+ 
 # Quick check
 head(typhoid_data)
 
