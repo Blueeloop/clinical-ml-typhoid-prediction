@@ -65,29 +65,40 @@ Typhoid fever remains a major public health concern in developing countries. Ear
 
 The dataset contains patient symptoms and clinical features used to predict Typhoid status (Positive/Negative).
 
-📁 Project Structure
-
 ## 📁 Project Structure
 
 ```text
-Typhoid-ML-Prediction/
+clinical-ml-typhoid-prediction/
 │
 ├── data/
 │   └── Typhoid_dataset.csv
 │
-├── notebooks/
-│   └── typhoid_analysis.Rmd
-│
-├── scripts/
+├── R/
+│   ├── data_preprocessing.R
+│   ├── exploratory_analysis.R
+│   ├── model_evaluation.R
 │   └── model_training.R
 │
-├── README.md
-└── requirements.txt
+└── README.md
 ```
 
-## 🏆 Results
+## Current status
 
-The best performing model was selected based on accuracy and F1-score.
+The end-to-end model is not runnable yet. `data/Typhoid_dataset.csv` is empty, and only `R/data_preprocessing.R` contains work; the other three R scripts are placeholders. The preprocessing script has been made syntactically valid by removing a stray `OR` line and the `<---- Still in progress ---->` marker.
+
+## Running what exists
+
+From the repository root in RStudio, install `tidyverse`, `caret`, `randomForest` and `e1071`, then run:
+
+```r
+source("R/data_preprocessing.R")
+```
+
+All paths in the script are relative to the project root. The script reads `data/Typhoid_dataset.csv`, maps `Typhoid.Status` to `Negative`/`positive`, and writes `data/typhoid_cleaned.csv` once the raw file is populated.
+
+## 🏆 Results (pending)
+
+Logistic regression, random forest and SVM are planned models. No trained model, metric table or confusion matrix is committed yet.
 
 
 
